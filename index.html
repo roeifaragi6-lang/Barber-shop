@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מספרת הגברים</title>
+<meta name="description" content="מספרת גברים מקצועית — תספורות, עיצוב זקן וטיפוח גברי ברמה הגבוהה ביותר">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;--gold2:#E8C97A;--gold3:rgba(201,168,76,.11);
+  --black:#080808;--dark:#0F0F0F;--dark2:#161616;
+  --muted:#666;--faint:#8A8A8A;
+  --white:#F8F3EA;--pure:#FFF;
+  --fd:'Cormorant Garamond',serif;--fb:'Heebo',sans-serif;
+  --r2:2px;--r4:4px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--fb);overflow-x:hidden}
+img{display:block;max-width:100%}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.1rem 3rem;
+  display:flex;align-items:center;justify-content:space-between;transition:background .3s}
+nav.scrolled{background:rgba(8,8,8,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.1)}
+.logo{font-family:var(--fd);font-size:1.65rem;font-weight:700;color:var(--gold);letter-spacing:3px;text-decoration:none}
+.logo em{font-style:normal;color:var(--white)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{color:var(--faint);text-decoration:none;font-size:.77rem;letter-spacing:2px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-book{background:var(--gold)!important;color:var(--black)!important;padding:.45rem 1.3rem;border-radius:var(--r2);font-weight:700;cursor:pointer}
+.nav-book:hover{background:var(--gold2)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:22px;height:2px;background:var(--white);border-radius:2px}
+.mob-menu{display:none;position:fixed;inset:0;background:rgba(8,8,8,.98);z-index:400;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+.mob-menu.open{display:flex}
+.mob-menu a{font-family:var(--fd);font-size:2rem;color:var(--white);text-decoration:none;transition:color .2s}
+.mob-menu a:hover{color:var(--gold)}
+.mob-x{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:var(--faint);font-size:1.5rem;cursor:pointer}
+
+/* BUTTONS */
+.btn-gold{background:var(--gold);color:var(--black);border:none;padding:.9rem 2.4rem;font-family:var(--fb);font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:var(--r2);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:background .2s,transform .15s}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(248,243,234,.2);padding:.9rem 2.4rem;font-family:var(--fb);font-size:.78rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:var(--r2);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-wa{background:#25D366;color:#fff;border:none;padding:.9rem 2.4rem;font-family:var(--fb);font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border-radius:var(--r2);text-decoration:none;display:inline-flex;align-items:center;gap:.6rem;transition:background .2s,transform .15s}
+.btn-wa:hover{background:#1fb855;transform:translateY(-2px)}
+
+/* LAYOUT */
+section{padding:7rem 3rem}
+.container{max-width:1200px;margin:0 auto}
+.sec-tag{font-size:.67rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem;display:flex;align-items:center;gap:.7rem}
+.sec-tag::before{content:'';width:26px;height:1px;background:var(--gold)}
+.sec-title{font-family:var(--fd);font-size:clamp(2.2rem,4.5vw,3.8rem);font-weight:700;color:var(--pure);line-height:1.05;margin-bottom:1.2rem}
+.sec-sub{color:var(--faint);font-size:.95rem;max-width:500px;margin-bottom:4rem;line-height:1.9}
+.divider{border:none;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,.2),transparent)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;padding:0 0 7rem}
+.hero-img{position:absolute;inset:0;z-index:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(.65) brightness(.35)}
+.hero-bot{position:absolute;bottom:0;left:0;right:0;height:65%;z-index:2;background:linear-gradient(to top,var(--black) 0%,rgba(8,8,8,.55) 50%,transparent 100%)}
+.hero-r{position:absolute;top:0;bottom:0;right:0;width:55%;z-index:2;background:linear-gradient(to left,rgba(8,8,8,.9) 0%,transparent 100%)}
+.hero-vign{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 100% 80% at 55% 45%,transparent 25%,rgba(8,8,8,.5) 100%)}
+.hero-content{position:relative;z-index:3;width:100%;max-width:1200px;margin:0 auto;padding:0 3rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.7rem;margin-bottom:1.8rem;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.28);padding:.38rem 1.1rem;border-radius:var(--r2);font-size:.67rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);animation:fadeUp .8s ease both}
+.hero-badge::before{content:'✦';font-size:.52rem}
+.hero h1{font-family:var(--fd);font-size:clamp(3rem,7.5vw,7rem);font-weight:700;line-height:.95;color:var(--pure);margin-bottom:1.4rem;animation:fadeUp .9s ease .1s both;text-shadow:0 4px 50px rgba(0,0,0,.5)}
+.hero h1 strong{display:block;color:var(--gold);font-style:italic;font-weight:400;font-size:.88em}
+.hero-sub{font-size:1.05rem;color:rgba(248,243,234,.62);max-width:460px;margin-bottom:2.8rem;line-height:1.9;animation:fadeUp .9s ease .2s both}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .9s ease .3s both}
+.hero-stats{position:absolute;bottom:6rem;right:3rem;z-index:3;display:flex;gap:3rem;animation:fadeUp .9s ease .45s both}
+.hstat-num{font-family:var(--fd);font-size:2.3rem;font-weight:700;color:var(--gold);line-height:1}
+.hstat-lbl{font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--faint);margin-top:.15rem}
+.hero-vline{position:absolute;left:2.8rem;top:0;bottom:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem}
+.hero-vline .vl{width:1px;height:72px;background:linear-gradient(transparent,var(--gold),transparent)}
+.hero-vline .vd{width:5px;height:5px;background:var(--gold);border-radius:50%}
+
+/* CTA STRIP */
+.cta-strip{background:var(--dark2);border-top:1px solid rgba(201,168,76,.07);border-bottom:1px solid rgba(201,168,76,.07);padding:2.5rem 3rem}
+.cta-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.cta-txt h3{font-family:var(--fd);font-size:1.55rem;color:var(--pure);margin-bottom:.2rem}
+.cta-txt p{font-size:.85rem;color:var(--faint)}
+.cta-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* ADVANTAGES */
+.adv-section{background:var(--dark);overflow:hidden;position:relative}
+.adv-section::after{content:'';position:absolute;top:-80px;right:-80px;width:350px;height:350px;background:radial-gradient(circle,rgba(201,168,76,.04) 0%,transparent 70%);pointer-events:none}
+.adv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.07)}
+.adv-card{background:var(--dark);padding:2.8rem 2rem;position:relative;overflow:hidden;transition:background .3s}
+.adv-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width .45s}
+.adv-card:hover{background:var(--dark2)}
+.adv-card:hover::after{width:100%}
+.adv-n{font-family:var(--fd);font-size:4.5rem;font-weight:700;color:rgba(201,168,76,.06);line-height:1;margin-bottom:.6rem}
+.adv-bar{width:32px;height:2px;background:var(--gold);margin-bottom:1.4rem;transition:width .4s}
+.adv-card:hover .adv-bar{width:52px}
+.adv-title{font-size:.97rem;font-weight:700;color:var(--pure);margin-bottom:.55rem}
+.adv-txt{font-size:.83rem;color:var(--faint);line-height:1.8}
+
+/* SERVICES */
+.svc-section{background:var(--black)}
+.svc-hdr{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:flex-end;margin-bottom:3.5rem}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.06)}
+.svc-item{background:var(--black);cursor:pointer;position:relative;overflow:hidden;transition:background .25s}
+.svc-item::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.05) 0%,transparent 60%);opacity:0;transition:opacity .3s}
+.svc-item:hover{background:var(--dark2)}
+.svc-item:hover::before{opacity:1}
+.svc-inner{padding:1.8rem 2.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.svc-left{display:flex;align-items:center;gap:1.2rem}
+.svc-thumb{width:72px;height:72px;border-radius:var(--r2);overflow:hidden;flex-shrink:0;border:1px solid rgba(201,168,76,.12)}
+.svc-thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(.6) brightness(.8);transition:filter .3s}
+.svc-item:hover .svc-thumb img{filter:saturate(.85) brightness(.9)}
+.svc-name{font-size:1rem;color:var(--white);font-weight:600;margin-bottom:.2rem}
+.svc-desc{font-size:.75rem;color:var(--muted);line-height:1.5}
+.svc-right{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;flex-shrink:0}
+.svc-price{font-family:var(--fd);font-size:1.7rem;font-weight:700;color:var(--gold)}
+.svc-btn{background:var(--gold3);border:1px solid rgba(201,168,76,.2);color:var(--gold);padding:.32rem .85rem;border-radius:var(--r2);font-size:.63rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .2s;font-family:var(--fb)}
+.svc-btn:hover{background:var(--gold);color:var(--black)}
+
+/* GALLERY */
+.gal-section{background:var(--dark)}
+.gal-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:280px 210px;gap:5px}
+.gi{position:relative;overflow:hidden;cursor:pointer;border-radius:var(--r2)}
+.gi:nth-child(1){grid-column:span 5;grid-row:span 2}
+.gi:nth-child(2){grid-column:span 4}
+.gi:nth-child(3){grid-column:span 3}
+.gi:nth-child(4){grid-column:span 3}
+.gi:nth-child(5){grid-column:span 4}
+.gi:nth-child(6){grid-column:span 5}
+.gi img{width:100%;height:100%;object-fit:cover;filter:saturate(.72) brightness(.78);transition:transform .65s,filter .45s}
+.gi:hover img{transform:scale(1.07);filter:saturate(.92) brightness(.62)}
+.gi-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.88) 0%,transparent 55%);display:flex;align-items:flex-end;padding:1.1rem 1.3rem;opacity:0;transition:opacity .35s}
+.gi:hover .gi-ov{opacity:1}
+.gi-lbl{font-size:.63rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
+
+/* TESTIMONIALS */
+.testi-section{background:var(--black)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.tc{background:var(--dark2);border:1px solid rgba(201,168,76,.07);padding:2.2rem;border-radius:var(--r2);position:relative;transition:border-color .3s,transform .3s}
+.tc:hover{border-color:rgba(201,168,76,.2);transform:translateY(-3px)}
+.tc-q{position:absolute;top:.6rem;right:1.4rem;font-family:var(--fd);font-size:5rem;color:rgba(201,168,76,.07);line-height:1;pointer-events:none}
+.tc-stars{color:var(--gold);font-size:.82rem;margin-bottom:1rem}
+.tc-txt{font-size:.92rem;color:var(--faint);line-height:1.85;margin-bottom:1.6rem}
+.tc-row{display:flex;align-items:center;gap:.85rem}
+.tc-av{width:42px;height:42px;border-radius:50%;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:var(--gold);flex-shrink:0}
+.tc-name{font-size:.83rem;font-weight:700;color:var(--pure)}
+.tc-role{font-size:.7rem;color:var(--muted)}
+
+/* FOOTER */
+.footer{background:var(--dark);border-top:1px solid rgba(201,168,76,.08);padding:5rem 3rem 3rem}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:4rem}
+.f-tag{font-size:.63rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:2rem}
+.f-det{display:flex;flex-direction:column;gap:.95rem}
+.frow{display:flex;align-items:center;gap:.7rem;font-size:.83rem;color:var(--faint)}
+.frow em{color:var(--gold);font-style:normal;font-size:1rem;flex-shrink:0}
+.frow a{color:var(--gold);text-decoration:none}
+.fcol h4{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem}
+.fcol h4::before{content:'';width:16px;height:1px;background:var(--gold)}
+.flinks{display:flex;flex-direction:column;gap:.75rem}
+.flinks a{font-size:.83rem;color:var(--faint);text-decoration:none;transition:color .2s}
+.flinks a:hover{color:var(--gold)}
+.fhours{display:flex;flex-direction:column;gap:.45rem}
+.fhour{display:flex;justify-content:space-between;font-size:.8rem;color:var(--faint);padding-bottom:.45rem;border-bottom:1px solid rgba(255,255,255,.04)}
+.f-btns{display:flex;gap:.7rem;margin-top:1.6rem;flex-wrap:wrap}
+.footer-bottom{max-width:1200px;margin:3rem auto 0;padding-top:2rem;border-top:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:space-between;font-size:.72rem;color:var(--muted);flex-wrap:wrap;gap:.5rem}
+
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;bottom:2rem;left:2rem;z-index:600;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 24px rgba(37,211,102,.32);transition:transform .2s,box-shadow .2s}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 6px 32px rgba(37,211,102,.46)}
+.wa-float svg{width:27px;height:27px;fill:#fff}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:900;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(8px)}
+.overlay.open{display:flex}
+.modal{background:var(--dark2);border:1px solid rgba(201,168,76,.16);border-radius:var(--r4);width:100%;max-width:940px;max-height:92vh;overflow:hidden;display:flex;flex-direction:column;animation:mIn .32s ease both;position:relative}
+@keyframes mIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.modal-x{position:absolute;top:1rem;left:1rem;z-index:10;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--faint);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.9rem;transition:all .2s}
+.modal-x:hover{background:rgba(201,168,76,.1);color:var(--gold)}
+.mprog{display:flex;align-items:center;padding:1.5rem 2rem 0;flex-shrink:0}
+.mpstep{display:flex;align-items:center;gap:.5rem;flex:1}
+.mpstep:last-child{flex:none}
+.mpnum{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;border:1px solid rgba(201,168,76,.2);color:var(--muted);transition:all .3s}
+.mpnum.active{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.mpnum.done{background:rgba(201,168,76,.14);color:var(--gold);border-color:rgba(201,168,76,.4)}
+.mplbl{font-size:.7rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);transition:color .3s;white-space:nowrap}
+.mplbl.active{color:var(--gold)}
+.mpline{flex:1;height:1px;background:rgba(255,255,255,.07);margin:0 .5rem;transition:background .3s}
+.mpline.done{background:rgba(201,168,76,.3)}
+.mhead{padding:1.1rem 2rem .8rem;border-bottom:1px solid rgba(201,168,76,.08);flex-shrink:0}
+.mhead h2{font-family:var(--fd);font-size:1.55rem;color:var(--pure);margin-bottom:.12rem}
+.mhead p{font-size:.8rem;color:var(--faint)}
+.mbody{flex:1;overflow-y:auto;padding:1.5rem 2rem}
+.mfoot{padding:1.2rem 2rem;border-top:1px solid rgba(201,168,76,.08);display:flex;gap:.8rem;justify-content:flex-end;flex-shrink:0;background:var(--dark2)}
+.step-page{display:none}
+.step-page.active{display:block}
+
+/* Step 1 — service cards */
+.sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sc{background:var(--dark);border:1px solid rgba(255,255,255,.06);border-radius:var(--r4);padding:1.35rem 1.1rem;cursor:pointer;position:relative;overflow:hidden;transition:border-color .25s,background .25s}
+.sc:hover{border-color:rgba(201,168,76,.3);background:rgba(201,168,76,.04)}
+.sc.picked{border-color:var(--gold);background:rgba(201,168,76,.06)}
+.sc-check{position:absolute;top:.65rem;left:.65rem;width:20px;height:20px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--black);opacity:0;transform:scale(.4);transition:all .25s}
+.sc.picked .sc-check{opacity:1;transform:scale(1)}
+.sc-icon{font-size:1.7rem;margin-bottom:.7rem;display:block}
+.sc-name{font-size:.88rem;font-weight:700;color:var(--pure);margin-bottom:.2rem}
+.sc-price{font-family:var(--fd);font-size:1.3rem;font-weight:700;color:var(--gold);margin-bottom:.3rem}
+.sc-price-tag{display:none;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);border-radius:var(--r2);padding:.35rem .7rem;margin-top:.4rem;font-size:.78rem;color:var(--gold);font-weight:600;line-height:1.3}
+.sc.picked .sc-price-tag{display:block}
+.sc-desc{font-size:.72rem;color:var(--muted);line-height:1.5;margin-top:.3rem}
+
+/* Step 2 — calendar */
+.cal-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.cal-ttl{font-family:var(--fd);font-size:1.1rem;font-weight:700;color:var(--pure)}
+.cal-arr{background:none;border:1px solid rgba(201,168,76,.2);color:var(--gold);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:var(--r2);cursor:pointer;font-size:.85rem;transition:background .2s}
+.cal-arr:hover{background:rgba(201,168,76,.1)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-dn{text-align:center;font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:.3rem 0}
+.cc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:var(--r2);font-size:.77rem;cursor:pointer;color:var(--faint);border:1px solid transparent;user-select:none;transition:all .15s}
+.cc.empty,.cc.past{cursor:default;color:rgba(255,255,255,.1)}
+.cc.available:hover{background:rgba(201,168,76,.1);color:var(--white);border-color:rgba(201,168,76,.2)}
+.cc.today{border-color:rgba(201,168,76,.35);color:var(--white)}
+.cc.sel{background:var(--gold);color:var(--black);font-weight:700}
+.cc.nowork{color:rgba(255,255,255,.1);cursor:default}
+.sel-summ{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.15);border-radius:var(--r2);padding:.7rem 1rem;margin-top:1rem;font-size:.78rem;color:var(--gold);display:none}
+.sel-summ.show{display:block}
+.time-hd{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.time-hd::before{content:'';width:14px;height:1px;background:var(--gold)}
+.time-empty{text-align:center;padding:2.5rem 1rem;border:1px dashed rgba(201,168,76,.1);border-radius:var(--r4);color:var(--muted);font-size:.82rem}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:250px;overflow-y:auto}
+.ts{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.1);border-radius:var(--r2);padding:.5rem;text-align:center;font-size:.75rem;color:var(--faint);cursor:pointer;transition:all .15s}
+.ts:hover:not(.taken){border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.07)}
+.ts.sel{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:700}
+.ts.taken{opacity:.2;cursor:not-allowed;text-decoration:line-through}
+
+/* Step 3 — form */
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.fg label{font-size:.67rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--faint)}
+.fg input,.fg textarea{background:rgba(255,255,255,.04);border:1px solid rgba(201,168,76,.12);border-radius:var(--r2);color:var(--white);font-family:var(--fb);font-size:.88rem;padding:.65rem .9rem;outline:none;transition:border-color .2s;width:100%}
+.fg input:focus,.fg textarea:focus{border-color:var(--gold)}
+.fg textarea{resize:vertical;min-height:65px}
+.recap-box{background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.12);border-radius:var(--r4);padding:1.2rem;margin-bottom:1rem}
+.rrow{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.rrow:last-child{border-bottom:none;padding-top:.5rem}
+.rlbl{color:var(--muted)}
+.rval{color:var(--white);font-weight:500}
+.rprice{font-family:var(--fd);font-size:1.35rem;color:var(--gold);font-weight:700}
+.price-banner{background:linear-gradient(135deg,rgba(201,168,76,.13),rgba(201,168,76,.05));border:1px solid rgba(201,168,76,.3);border-radius:var(--r4);padding:1rem 1.4rem;margin-bottom:1.2rem;display:flex;align-items:center;justify-content:space-between}
+.pb-lbl{font-size:.8rem;color:var(--faint)}
+.pb-svc{font-size:.75rem;color:var(--muted);margin-top:.15rem}
+.pb-val{font-family:var(--fd);font-size:1.9rem;font-weight:700;color:var(--gold)}
+
+/* Success */
+.msuccess{display:none;text-align:center;padding:4rem 2rem}
+.msuccess.show{display:block}
+.sring{width:76px;height:76px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;background:rgba(201,168,76,.08);font-size:1.9rem;color:var(--gold)}
+.msuccess h3{font-family:var(--fd);font-size:1.8rem;color:var(--pure);margin-bottom:.7rem}
+.msuccess p{font-size:.88rem;color:var(--faint);margin-bottom:.3rem}
+.succ-actions{display:flex;gap:.8rem;justify-content:center;margin-top:2rem;flex-wrap:wrap}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:980px){
+  nav{padding:1rem 1.5rem}.nav-links{display:none}.hamburger{display:flex}
+  section{padding:4rem 1.5rem}
+  .hero{padding:0 0 5rem;min-height:90vh}.hero-content{padding:0 1.5rem}
+  .hero-stats{right:1.5rem;gap:2rem;bottom:4rem}.hero-vline{display:none}
+  .adv-grid{grid-template-columns:repeat(2,1fr)}
+  .svc-grid{grid-template-columns:1fr}.svc-hdr{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}
+  .gi{grid-column:auto!important;grid-row:auto!important;height:200px}
+  .testi-grid,.footer-grid{grid-template-columns:1fr}
+  .footer-grid{gap:2.5rem}
+  .modal{max-height:96vh}.cal-layout{grid-template-columns:1fr}
+  .sc-grid{grid-template-columns:repeat(2,1fr)}.form2{grid-template-columns:1fr}
+  .cta-in{flex-direction:column;align-items:flex-start}
+  .mprog,.mhead,.mfoot{padding-left:1.2rem;padding-right:1.2rem}.mbody{padding:1.2rem}
+}
+@media(max-width:600px){
+  .adv-grid,.sc-grid{grid-template-columns:1fr}
+  .hero-stats{display:none}
+  .time-grid{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:clamp(2.6rem,10vw,4rem)}
+  .svc-thumb{width:56px;height:56px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ CONFIG — ערוך כאן ══ -->
+<script>
+var CFG = {
+  name:        "שם המספרה",
+  tagline:     "פרמיום · סטייל · מקצועיות",
+  phone:       "050-000-0000",
+  phoneIntl:   "97250000000",
+  address:     "רחוב הדוגמה 1, תל אביב",
+  email:       "info@barbershop.co.il",
+  googleMaps:  "https://maps.google.com/?q=תל+אביב",
+  wazeLink:    "https://waze.com/ul?q=תל+אביב",
+  whatsappMsg: "היי, אשמח לקבוע תור למספרה",
+  hours: [
+    { day: "ראשון–שישי", time: "09:00–20:00" },
+    { day: "שבת",        time: "09:00–15:00" },
+    { day: "ימי חג",     time: "בתיאום מראש" }
+  ],
+  services: [
+    { id:"haircut",   name:"תספורת גבר",          price:80,  icon:"✂", desc:"תספורת מקצועית בהתאמה אישית מלאה" },
+    { id:"beard",     name:"עיצוב זקן",            price:50,  icon:"◈", desc:"עיצוב וגילוח מקצועי לזקן" },
+    { id:"combo",     name:"תספורת + זקן",         price:120, icon:"✦", desc:"חבילת קומבו — תספורת ועיצוב זקן" },
+    { id:"fade",      name:"דירוג / Fade מקצועי",  price:90,  icon:"⊙", desc:"Fade חד וחלק ברמה הגבוהה ביותר" },
+    { id:"event",     name:"עיצוב שיער לאירוע",    price:100, icon:"⋆", desc:"הכנה מיוחדת ומושלמת לאירועים" },
+    { id:"beard_spa", name:"טיפול ספא לזקן",       price:70,  icon:"❋", desc:"ניקוי, לחות ועיצוב ספא מלא לזקן" }
+  ],
+  stats: [
+    { num:"5,000+", label:"לקוחות מרוצים" },
+    { num:"8+",     label:"שנות ניסיון" },
+    { num:"4.9★",   label:"דירוג ממוצע" }
+  ],
+  imgs: {
+    hero: "https://t3.ftcdn.net/jpg/01/33/84/10/240_F_133841046_2OSb5pVx46kaUZs4Zm33Qp9StYjKxsWp.jpg",
+    gal: [
+      { url:"https://t3.ftcdn.net/jpg/01/33/84/10/240_F_133841046_2OSb5pVx46kaUZs4Zm33Qp9StYjKxsWp.jpg", lbl:"ספר בפעולה" },
+      { url:"https://t3.ftcdn.net/jpg/04/34/37/14/240_F_434371475_GswnWiqcACtLWMUTNlH7a9tRPOtzU4Yb.jpg", lbl:"Fade מקצועי" },
+      { url:"https://t3.ftcdn.net/jpg/02/66/63/02/240_F_266630245_cJXRPBLiJfvHwqDPu85CWCdDDxmxG2Tj.jpg", lbl:"עיצוב זקן" },
+      { url:"https://t4.ftcdn.net/jpg/04/88/81/69/240_F_488816933_9O1gH82BT9zZmEXYwNEUj6wu3n8mO7lV.jpg", lbl:"פנים המספרה" },
+      { url:"https://t4.ftcdn.net/jpg/02/56/48/41/240_F_256484166_12K9LHH8V3wE5u80Dd1mmMB89EKBTO9L.jpg", lbl:"תספורת גבר" },
+      { url:"https://t4.ftcdn.net/jpg/05/59/09/83/240_F_559098315_6sGZwEkxDAkhAhZWjjFPEUKkh9sizQl0.jpg", lbl:"גילוח קלאסי" }
+    ],
+    svc: {
+      haircut:   "https://t4.ftcdn.net/jpg/02/56/48/41/240_F_256484166_12K9LHH8V3wE5u80Dd1mmMB89EKBTO9L.jpg",
+      beard:     "https://t3.ftcdn.net/jpg/01/64/16/46/240_F_164164651_oW72sMyiBqsBOUr4dq3UN1nHI1ddTti8.jpg",
+      combo:     "https://t4.ftcdn.net/jpg/04/07/18/05/240_F_407180558_GwD2E6ob8aE5VSCdkRQb6J1xqdKIhOjo.jpg",
+      fade:      "https://t3.ftcdn.net/jpg/04/34/37/14/240_F_434371475_GswnWiqcACtLWMUTNlH7a9tRPOtzU4Yb.jpg",
+      event:     "https://t3.ftcdn.net/jpg/02/02/61/68/240_F_202616861_NhKaDOYiTehe2CvJ5x20QFrvyRzKpdK3.jpg",
+      beard_spa: "https://t3.ftcdn.net/jpg/02/66/63/02/240_F_266630245_cJXRPBLiJfvHwqDPu85CWCdDDxmxG2Tj.jpg"
+    }
+  }
+};
+</script>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="logo" href="#" id="logo-nav"><em>שם </em>המספרה</a>
+  <ul class="nav-links">
+    <li><a href="#advantages">יתרונות</a></li>
+    <li><a href="#services">שירותים</a></li>
+    <li><a href="#gallery">גלריה</a></li>
+    <li><a href="#testimonials">המלצות</a></li>
+    <li><a href="#" onclick="openModal();return false" class="nav-book">קבע תור</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mob-menu">
+  <button class="mob-x" onclick="toggleMenu()">✕</button>
+  <a href="#advantages" onclick="toggleMenu()">יתרונות</a>
+  <a href="#services" onclick="toggleMenu()">שירותים</a>
+  <a href="#gallery" onclick="toggleMenu()">גלריה</a>
+  <a href="#testimonials" onclick="toggleMenu()">המלצות</a>
+  <a href="#" onclick="toggleMenu();openModal();return false" style="color:var(--gold)">קבע תור עכשיו</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-img">
+    <img src="https://t3.ftcdn.net/jpg/01/33/84/10/240_F_133841046_2OSb5pVx46kaUZs4Zm33Qp9StYjKxsWp.jpg"
+         alt="מספרת גברים מקצועית" loading="eager">
+  </div>
+  <div class="hero-vign"></div>
+  <div class="hero-bot"></div>
+  <div class="hero-r"></div>
+  <div class="hero-vline"><div class="vl"></div><div class="vd"></div><div class="vl"></div></div>
+  <div class="hero-content">
+    <div class="hero-badge">מספרת גברים פרמיום</div>
+    <h1>מספרת גברים<br>מודרנית<strong>חוויה ברמה<br>שלא הכרת</strong></h1>
+    <p class="hero-sub">תספורות מדויקות, עיצוב זקן ומגוון טיפולי גברים — על ידי ספרים מומחים המעודכנים בטרנדים הכי חמים.</p>
+    <div class="hero-ctas">
+      <button class="btn-gold" onclick="openModal()">✦ קבע תור עכשיו</button>
+      <a href="#services" class="btn-ghost">צפה במחירון</a>
+      <a class="btn-wa" id="hero-wa" href="#" target="_blank">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        וואצאפ
+      </a>
+    </div>
+  </div>
+  <div class="hero-stats" id="hero-stats"></div>
+</section>
+<hr class="divider">
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <div class="cta-in">
+    <div class="cta-txt">
+      <h3>מוכן לחוויה חדשה?</h3>
+      <p>קבע תור תוך 60 שניות — ישירות מהנייד, 24 שעות ביממה</p>
+    </div>
+    <div class="cta-btns">
+      <button class="btn-gold" onclick="openModal()">✦ קבע תור עכשיו</button>
+      <a class="btn-wa" id="cta-wa" href="#" target="_blank">💬 דבר איתנו בוואצאפ</a>
+      <a href="#services" class="btn-ghost">מחירון שירותים</a>
+    </div>
+  </div>
+</div>
+<hr class="divider">
+
+<!-- ADVANTAGES -->
+<section class="adv-section" id="advantages">
+  <div class="container">
+    <div class="sec-tag reveal">מה מייחד אותנו</div>
+    <h2 class="sec-title reveal">למה לבחור בנו?</h2>
+    <p class="sec-sub reveal">אנחנו לא סתם מספרה. אנחנו חוויה שלמה של סטייל, מקצועיות ויחס אישי שלא תמצא בשום מקום אחר.</p>
+    <div class="adv-grid">
+      <div class="adv-card reveal d1"><div class="adv-n">01</div><div class="adv-bar"></div><div class="adv-title">שירות אישי בכל ביקור</div><p class="adv-txt">אנחנו מאזינים לך, מבינים את הסגנון שלך ומעניקים יחס מותאם אישית — בכל פגישה ופגישה.</p></div>
+      <div class="adv-card reveal d2"><div class="adv-n">02</div><div class="adv-bar"></div><div class="adv-title">ספרים מנוסים ומוסמכים</div><p class="adv-txt">הצוות שלנו עבר הכשרה מקצועית מעמיקה ומצטיין בטכניקות הספרות הגבריות המתקדמות ביותר.</p></div>
+      <div class="adv-card reveal d3"><div class="adv-n">03</div><div class="adv-bar"></div><div class="adv-title">תמיד בחזית הטרנדים</div><p class="adv-txt">עוקבים מקרוב אחרי הטרנדים הגלובליים בספרות הגברית — כך שאתה תמיד מגיע מעודכן ומסוגנן.</p></div>
+      <div class="adv-card reveal d4"><div class="adv-n">04</div><div class="adv-bar"></div><div class="adv-title">קביעת תור בשניות</div><p class="adv-txt">מערכת הזמנה דיגיטלית חכמה ומהירה — בחר שירות, תאריך ושעה, וסיימת. פשוט וקל.</p></div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- SERVICES -->
+<section class="svc-section" id="services">
+  <div class="container">
+    <div class="svc-hdr">
+      <div>
+        <div class="sec-tag reveal">מחירון שירותים</div>
+        <h2 class="sec-title reveal">השירותים שלנו</h2>
+        <p class="sec-sub reveal" style="margin-bottom:0">מחירים שקופים, ללא הפתעות. לחץ על שירות לקביעת תור מיידית.</p>
+      </div>
+      <div class="reveal" style="flex-shrink:0">
+        <button class="btn-gold" onclick="openModal()">✦ קבע תור</button>
+      </div>
+    </div>
+    <div class="svc-grid reveal" id="svc-grid"></div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- GALLERY -->
+<section class="gal-section" id="gallery">
+  <div class="container">
+    <div class="sec-tag reveal">גלריית עבודות</div>
+    <h2 class="sec-title reveal">העבודות שלנו</h2>
+    <p class="sec-sub reveal">כל תספורת היא יצירת אמנות. ראה בעצמך את רמת הדיוק שאנחנו מביאים לכל לקוח.</p>
+    <div class="gal-grid reveal" id="gal-grid"></div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <button class="btn-gold reveal" onclick="openModal()">✦ אהבת? קבע תור עכשיו</button>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- TESTIMONIALS -->
+<section class="testi-section" id="testimonials">
+  <div class="container">
+    <div class="sec-tag reveal">לקוחות מדברים</div>
+    <h2 class="sec-title reveal">מה הלקוחות אומרים</h2>
+    <div class="testi-grid">
+      <div class="tc reveal d1"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><p class="tc-txt">שירות מעולה ותוצאה מדויקת בכל פעם. באתי בפעם הראשונה לפני שנתיים ומאז אני לא מחפש מספרה אחרת.</p><div class="tc-row"><div class="tc-av">ד.כ</div><div><div class="tc-name">דניאל כהן</div><div class="tc-role">לקוח קבוע · 2 שנים</div></div></div></div>
+      <div class="tc reveal d2"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><p class="tc-txt">הספרים מקצועיים ברמה הגבוהה ביותר והאווירה פשוט מעולה. הרגשתי כאילו נכנסתי למספרה מניו יורק.</p><div class="tc-row"><div class="tc-av">א.ל</div><div><div class="tc-name">אלון לוי</div><div class="tc-role">לקוח קבוע · 1.5 שנים</div></div></div></div>
+      <div class="tc reveal d3"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><p class="tc-txt">הזמנת תור קלה ומהירה, ממליץ בחום. יוצא כל פעם עם חיוך מאוזן לאוזן — שווה כל שקל ויותר.</p><div class="tc-row"><div class="tc-av">מ.מ</div><div><div class="tc-name">מאור מזרחי</div><div class="tc-role">לקוח קבוע · 3 שנים</div></div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <button class="btn-gold reveal" onclick="openModal()">✦ הצטרף ללקוחות המרוצים שלנו</button>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="footer-grid">
+    <div>
+      <a class="logo" href="#" id="logo-footer" style="display:block;margin-bottom:.3rem;font-size:1.9rem"><em>שם </em>המספרה</a>
+      <div class="f-tag" id="f-tag"></div>
+      <div class="f-det">
+        <div class="frow"><em>📞</em><a id="f-phone" href="#">050-000-0000</a></div>
+        <div class="frow"><em>📍</em><span id="f-addr"></span></div>
+        <div class="frow"><em>📧</em><a id="f-email" href="#">אימייל</a></div>
+        <div class="frow"><em>🗺</em><a id="f-maps" href="#" target="_blank">ניווט ב-Google Maps</a></div>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>ניווט</h4>
+      <div class="flinks">
+        <a href="#advantages">יתרונות</a>
+        <a href="#services">שירותים ומחירון</a>
+        <a href="#gallery">גלריית עבודות</a>
+        <a href="#testimonials">המלצות</a>
+        <a href="#" onclick="openModal();return false">קביעת תור</a>
+      </div>
+    </div>
+    <div class="fcol">
+      <h4>שעות פעילות</h4>
+      <div class="fhours" id="f-hours"></div>
+      <div class="f-btns">
+        <a class="btn-gold" id="f-wa" href="#" style="font-size:.72rem;padding:.55rem 1.1rem" target="_blank">💬 וואצאפ</a>
+        <a class="btn-ghost" id="f-waze" href="#" style="font-size:.72rem;padding:.55rem 1.1rem" target="_blank">🗺 Waze</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span id="f-copy"></span>
+    <span style="color:rgba(201,168,76,.3);font-size:.64rem;letter-spacing:3px">PREMIUM BARBERSHOP</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" id="wa-float" href="#" target="_blank" aria-label="וואצאפ">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- BOOKING MODAL -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div class="mprog" id="mprog">
+      <div class="mpstep"><div class="mpnum active" id="ps1">1</div><span class="mplbl active" id="pl1">שירות</span></div>
+      <div class="mpline" id="ml1"></div>
+      <div class="mpstep"><div class="mpnum" id="ps2">2</div><span class="mplbl" id="pl2">תאריך ושעה</span></div>
+      <div class="mpline" id="ml2"></div>
+      <div class="mpstep"><div class="mpnum" id="ps3">3</div><span class="mplbl" id="pl3">פרטים אישיים</span></div>
+    </div>
+    <div class="mhead" id="mhead">
+      <h2 id="mhead-t">בחר שירות</h2>
+      <p id="mhead-s">לחץ על הטיפול הרצוי כדי להמשיך</p>
+    </div>
+    <div class="mbody" id="mbody">
+      <div class="step-page active" id="page1"><div class="sc-grid" id="sc-grid"></div></div>
+      <div class="step-page" id="page2">
+        <div class="cal-layout">
+          <div>
+            <div class="cal-nav">
+              <button class="cal-arr" onclick="chMonth(-1)">›</button>
+              <div class="cal-ttl" id="cal-lbl"></div>
+              <button class="cal-arr" onclick="chMonth(1)">‹</button>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <div class="sel-summ" id="sel-summ"></div>
+          </div>
+          <div id="time-sec"><div class="time-empty">👆 בחר תאריך לראות שעות פנויות</div></div>
+        </div>
+      </div>
+      <div class="step-page" id="page3">
+        <div class="recap-box" id="recap"></div>
+        <div class="price-banner">
+          <div><div class="pb-lbl">המחיר לשירות שבחרת:</div><div class="pb-svc" id="pb-svc"></div></div>
+          <div class="pb-val" id="pb-val">₪0</div>
+        </div>
+        <div class="form2">
+          <div class="fg"><label>שם מלא *</label><input id="inp-name" type="text" placeholder="ישראל ישראלי"></div>
+          <div class="fg"><label>טלפון *</label><input id="inp-phone" type="tel" placeholder="050-000-0000"></div>
+        </div>
+        <div class="fg"><label>אימייל (לקבלת אישור)</label><input id="inp-email" type="email" placeholder="your@email.com"></div>
+        <div class="fg"><label>הערות</label><textarea id="inp-notes" placeholder="בקשות מיוחדות, סגנון מועדף..."></textarea></div>
+      </div>
+    </div>
+    <div class="mfoot" id="mfoot">
+      <button class="btn-ghost" id="btn-back" onclick="stepBack()" style="display:none">→ חזור</button>
+      <button class="btn-ghost" onclick="closeModal()">ביטול</button>
+      <button class="btn-gold" id="btn-next" onclick="stepNext()">המשך ←</button>
+    </div>
+    <div class="msuccess" id="msuccess">
+      <div class="sring">✓</div>
+      <h3>התור נקבע בהצלחה!</h3>
+      <p id="succ1"></p>
+      <p style="margin-top:.5rem">פרטי התור נשלחו ליומן Google של הספרה.</p>
+      <div class="succ-actions">
+        <button class="btn-gold" onclick="closeModal()">סגור</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Bootstrap: inject config into DOM ──────────────────────────────────
+(function init() {
+  var C = CFG;
+  var waHref = "https://wa.me/" + C.phoneIntl + "?text=" + encodeURIComponent(C.whatsappMsg);
+
+  document.title = "מספרת גברים | " + C.name;
+
+  // Logos
+  var logoHTML = "<em>" + C.name + " </em>";
+  ["logo-nav", "logo-footer"].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = logoHTML;
+  });
+
+  // WhatsApp links
+  ["hero-wa", "cta-wa", "wa-float", "f-wa"].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.href = waHref;
+  });
+
+  // Hero stats
+  var statsEl = document.getElementById("hero-stats");
+  if (statsEl) {
+    statsEl.innerHTML = C.stats.map(function(s) {
+      return '<div class="hstat"><div class="hstat-num">' + s.num + '</div><div class="hstat-lbl">' + s.label + '</div></div>';
+    }).join("");
+  }
+
+  // Footer
+  var fp = document.getElementById("f-phone");
+  if (fp) { fp.href = "tel:+" + C.phoneIntl; fp.textContent = C.phone; }
+  var fa = document.getElementById("f-addr");
+  if (fa) fa.textContent = C.address;
+  var fe = document.getElementById("f-email");
+  if (fe) { fe.href = "mailto:" + C.email; fe.textContent = C.email; }
+  var fm = document.getElementById("f-maps");
+  if (fm) fm.href = C.googleMaps;
+  var fw = document.getElementById("f-waze");
+  if (fw) fw.href = C.wazeLink;
+  var ftag = document.getElementById("f-tag");
+  if (ftag) ftag.textContent = C.name + " · " + C.tagline;
+  var fc = document.getElementById("f-copy");
+  if (fc) fc.textContent = "© 2025 " + C.name + ". כל הזכויות שמורות.";
+  var fh = document.getElementById("f-hours");
+  if (fh) {
+    fh.innerHTML = C.hours.map(function(h) {
+      return '<div class="fhour"><span>' + h.day + '</span><span>' + h.time + '</span></div>';
+    }).join("");
+  }
+
+  // Services grid (main page)
+  var sg = document.getElementById("svc-grid");
+  if (sg) {
+    sg.innerHTML = C.services.map(function(s) {
+      return '<div class="svc-item" onclick="openModalWith(\'' + s.name + '|' + s.price + '\')">' +
+        '<div class="svc-inner">' +
+          '<div class="svc-left">' +
+            '<div class="svc-thumb"><img src="' + C.imgs.svc[s.id] + '" alt="' + s.name + '" loading="lazy"></div>' +
+            '<div><div class="svc-name">' + s.name + '</div><div class="svc-desc">' + s.desc + '</div></div>' +
+          '</div>' +
+          '<div class="svc-right">' +
+            '<div class="svc-price">₪' + s.price + '</div>' +
+            '<button class="svc-btn">קבע תור</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  // Gallery
+  var gg = document.getElementById("gal-grid");
+  if (gg) {
+    gg.innerHTML = C.imgs.gal.map(function(g) {
+      return '<div class="gi"><img src="' + g.url + '" alt="' + g.lbl + '" loading="lazy"><div class="gi-ov"><span class="gi-lbl">' + g.lbl + '</span></div></div>';
+    }).join("");
+  }
+
+  // Modal service cards
+  var scg = document.getElementById("sc-grid");
+  if (scg) {
+    scg.innerHTML = C.services.map(function(s) {
+      return '<div class="sc" onclick="pickSvc(\'' + s.name + '\',\'' + s.price + '\',\'' + s.icon + '\',\'' + s.desc + '\',this)">' +
+        '<div class="sc-check">✓</div>' +
+        '<span class="sc-icon">' + s.icon + '</span>' +
+        '<div class="sc-name">' + s.name + '</div>' +
+        '<div class="sc-price">₪' + s.price + '</div>' +
+        '<div class="sc-price-tag">המחיר לשירות שבחרת: ₪' + s.price + '</div>' +
+        '<div class="sc-desc">' + s.desc + '</div>' +
+      '</div>';
+    }).join("");
+  }
+})();
+
+// ── Booking state ───────────────────────────────────────────────────────
+var curStep = 1, selSvc = null, selDate = null, selTime = null, calY, calM;
+var bookedSlots = {};
+
+var HOURS = {
+  0: ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00"],
+  1: ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30"],
+  2: ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30"],
+  3: ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30"],
+  4: ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30"],
+  5: ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30"],
+  6: []
+};
+var HEM = ["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+var HED = ["א","ב","ג","ד","ה","ו","ש"];
+
+// ── Modal ───────────────────────────────────────────────────────────────
+function openModal() { resetModal(); document.getElementById("overlay").classList.add("open"); document.body.style.overflow = "hidden"; initCal(); }
+function openModalWith(val) {
+  var p = val.split("|"); openModal();
+  setTimeout(function() {
+    document.querySelectorAll(".sc").forEach(function(c) {
+      if (c.querySelector(".sc-name").textContent === p[0]) c.click();
+    });
+  }, 80);
+}
+function closeModal() { document.getElementById("overlay").classList.remove("open"); document.body.style.overflow = ""; }
+function toggleMenu() {
+  document.getElementById("mob-menu").classList.toggle("open");
+  document.body.style.overflow = document.getElementById("mob-menu").classList.contains("open") ? "hidden" : "";
+}
+
+// ── Steps ───────────────────────────────────────────────────────────────
+function gotoStep(n) {
+  [1,2,3].forEach(function(i) { document.getElementById("page" + i).classList.toggle("active", i === n); });
+  [1,2,3].forEach(function(i) {
+    document.getElementById("ps" + i).className = "mpnum" + (i < n ? " done" : i === n ? " active" : "");
+    document.getElementById("pl" + i).className = "mplbl" + (i === n ? " active" : "");
+  });
+  [1,2].forEach(function(i) { document.getElementById("ml" + i).className = "mpline" + (i < n ? " done" : ""); });
+  var titles = ["","בחר שירות","בחר תאריך ושעה","פרטים אישיים"];
+  var subs = ["","לחץ על הטיפול הרצוי","בחר מהתאריכים והשעות הפנויים","כמעט סיימנו — מלא את הפרטים"];
+  document.getElementById("mhead-t").textContent = titles[n];
+  document.getElementById("mhead-s").textContent = subs[n];
+  document.getElementById("btn-back").style.display = n > 1 ? "" : "none";
+  document.getElementById("btn-next").textContent = n === 3 ? "✦ אשר וקבע תור" : "המשך ←";
+  if (n === 3) buildRecap();
+  curStep = n;
+}
+function stepNext() {
+  if (curStep === 1) { if (!selSvc) { alert("אנא בחר שירות."); return; } gotoStep(2); }
+  else if (curStep === 2) { if (!selDate) { alert("אנא בחר תאריך."); return; } if (!selTime) { alert("אנא בחר שעה."); return; } gotoStep(3); }
+  else submitBooking();
+}
+function stepBack() { if (curStep > 1) gotoStep(curStep - 1); }
+
+// ── Service selection ───────────────────────────────────────────────────
+function pickSvc(name, price, icon, desc, el) {
+  selSvc = { name: name, price: parseInt(price), icon: icon, desc: desc };
+  document.querySelectorAll(".sc").forEach(function(c) { c.classList.remove("picked"); });
+  el.classList.add("picked");
+}
+
+// ── Calendar ────────────────────────────────────────────────────────────
+function initCal() { var n = new Date(); calY = n.getFullYear(); calM = n.getMonth(); renderCal(); }
+function chMonth(d) { calM += d; if (calM > 11) { calM = 0; calY++; } if (calM < 0) { calM = 11; calY--; } renderCal(); }
+function fmt(y, m, d) { return y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0"); }
+function renderCal() {
+  document.getElementById("cal-lbl").textContent = HEM[calM] + " " + calY;
+  var g = document.getElementById("cal-grid"); g.innerHTML = "";
+  HED.forEach(function(d) { var e = document.createElement("div"); e.className = "cal-dn"; e.textContent = d; g.appendChild(e); });
+  var first = new Date(calY, calM, 1).getDay();
+  var days = new Date(calY, calM + 1, 0).getDate();
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  for (var i = 0; i < first; i++) { var b = document.createElement("div"); b.className = "cc empty"; g.appendChild(b); }
+  for (var d = 1; d <= days; d++) {
+    var dt = new Date(calY, calM, d), dow = dt.getDay(), ds = fmt(calY, calM, d);
+    var isPast = dt < today, hasH = HOURS[dow] && HOURS[dow].length > 0;
+    var cell = document.createElement("div"); cell.textContent = d; cell.className = "cc";
+    if (isPast || !hasH) cell.classList.add(isPast ? "past" : "nowork");
+    else { cell.classList.add("available"); (function(s, w, c){ cell.addEventListener("click", function(){ pickDate(s, w, c); }); })(ds, dow, cell); }
+    if (dt.getTime() === today.getTime()) cell.classList.add("today");
+    if (ds === selDate) cell.classList.add("sel");
+    g.appendChild(cell);
+  }
+}
+function pickDate(ds, dow, cell) {
+  selDate = ds; selTime = null;
+  document.querySelectorAll(".cc.sel").forEach(function(c) { c.classList.remove("sel"); });
+  cell.classList.add("sel"); renderTimes(ds, dow); updateSumm();
+}
+function renderTimes(ds, dow) {
+  var sec = document.getElementById("time-sec"), slots = HOURS[dow] || [], bk = bookedSlots[ds] || [];
+  if (!slots.length) { sec.innerHTML = '<div class="time-empty">יום זה סגור — בחר יום אחר</div>'; return; }
+  var p = ds.split("-");
+  var html = '<div class="time-hd">שעות פנויות — ' + p[2] + "/" + p[1] + '</div><div class="time-grid" id="tg"></div>';
+  sec.innerHTML = html;
+  var tg = document.getElementById("tg");
+  slots.forEach(function(t) {
+    var el = document.createElement("div");
+    el.className = "ts" + (bk.indexOf(t) > -1 ? " taken" : "");
+    el.textContent = t;
+    if (bk.indexOf(t) === -1) { (function(time, elem){ elem.addEventListener("click", function(){ pickTime(time, elem); }); })(t, el); }
+    tg.appendChild(el);
+  });
+}
+function pickTime(t, el) {
+  selTime = t;
+  document.querySelectorAll(".ts.sel").forEach(function(s) { s.classList.remove("sel"); });
+  el.classList.add("sel"); updateSumm();
+}
+function updateSumm() {
+  var s = document.getElementById("sel-summ");
+  if (selDate && selTime) { var p = selDate.split("-"); s.textContent = "✦ נבחר: " + p[2] + "/" + p[1] + "/" + p[0] + " בשעה " + selTime; s.classList.add("show"); }
+  else s.classList.remove("show");
+}
+
+// ── Recap + price banner ────────────────────────────────────────────────
+function buildRecap() {
+  var p = selDate.split("-");
+  document.getElementById("recap").innerHTML =
+    '<div class="rrow"><span class="rlbl">שירות</span><span class="rval">' + selSvc.icon + " " + selSvc.name + "</span></div>" +
+    '<div class="rrow"><span class="rlbl">תאריך</span><span class="rval">' + p[2] + "/" + p[1] + "/" + p[0] + "</span></div>" +
+    '<div class="rrow"><span class="rlbl">שעה</span><span class="rval">' + selTime + "</span></div>" +
+    '<div class="rrow"><span class="rlbl">מחיר</span><span class="rprice">₪' + selSvc.price + "</span></div>";
+  document.getElementById("pb-svc").textContent = selSvc.name;
+  document.getElementById("pb-val").textContent = "₪" + selSvc.price;
+}
+
+// ── Submit ──────────────────────────────────────────────────────────────
+function submitBooking() {
+  var name  = document.getElementById("inp-name").value.trim();
+  var phone = document.getElementById("inp-phone").value.trim();
+  if (!name || !phone) { alert("אנא מלא שם וטלפון."); return; }
+
+  var btn = document.getElementById("btn-next");
+  btn.textContent = "שולח...";
+  btn.disabled = true;
+
+  var booking = {
+    name:    name,
+    phone:   phone,
+    email:   document.getElementById("inp-email").value.trim(),
+    notes:   document.getElementById("inp-notes").value.trim(),
+    service: selSvc.name,
+    price:   selSvc.price,
+    date:    selDate,
+    time:    selTime
+  };
+
+  if (!bookedSlots[selDate]) bookedSlots[selDate] = [];
+  bookedSlots[selDate].push(selTime);
+
+  // Send to Netlify Function which creates event in roeifaragi6@gmail.com calendar
+  fetch("/.netlify/functions/create-calendar-event", {
+    method:  "POST",
+    headers: { "Content-Type": "application/json" },
+    body:    JSON.stringify(booking)
+  })
+  .then(function(res) { return res.json(); })
+  .then(function(data) { if (!data.success) console.warn("Calendar error:", data); })
+  .catch(function(err) { console.warn("Calendar function not connected yet:", err.message); })
+  .finally(function() {
+    var p = selDate.split("-");
+    document.getElementById("succ1").textContent = selSvc.name + " — " + p[2] + "/" + p[1] + "/" + p[0] + " בשעה " + selTime;
+    ["mprog","mhead","mbody","mfoot"].forEach(function(id) { document.getElementById(id).style.display = "none"; });
+    document.getElementById("msuccess").classList.add("show");
+  });
+}
+
+// ── Reset ───────────────────────────────────────────────────────────────
+function resetModal() {
+  selSvc = null; selDate = null; selTime = null; curStep = 1;
+  ["mprog","mhead","mbody","mfoot"].forEach(function(id) { var e = document.getElementById(id); if (e) e.style.display = ""; });
+  document.getElementById("msuccess").classList.remove("show");
+  var btn = document.getElementById("btn-next"); if (btn) { btn.textContent = "המשך ←"; btn.disabled = false; }
+  document.querySelectorAll(".sc.picked").forEach(function(c) { c.classList.remove("picked"); });
+  ["inp-name","inp-phone","inp-email","inp-notes"].forEach(function(id) { var e = document.getElementById(id); if (e) e.value = ""; });
+  gotoStep(1);
+  var ts = document.getElementById("time-sec");
+  if (ts) ts.innerHTML = '<div class="time-empty">👆 בחר תאריך לראות שעות פנויות</div>';
+  var ss = document.getElementById("sel-summ"); if (ss) ss.classList.remove("show");
+}
+
+// ── Nav scroll + reveal ─────────────────────────────────────────────────
+window.addEventListener("scroll", function() {
+  document.getElementById("nav").classList.toggle("scrolled", window.scrollY > 50);
+});
+var ro = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add("visible"); ro.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll(".reveal").forEach(function(el) { ro.observe(el); });
+</script>
+</body>
+</html>
